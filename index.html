@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple study space reservation app for students.">
+  <title>StudySpace | Reserve a study room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="StudySpace home"><span class="brand-mark">S</span> StudySpace</a>
+      <nav aria-label="Main navigation">
+        <a href="#rooms">Browse rooms</a>
+        <a href="#booking">Make a booking</a>
+        <a href="#reservations">My reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <p class="eyebrow">YOUR CAMPUS, YOUR SPACE</p>
+          <h1>Find your focus.<br><span>Book your space.</span></h1>
+          <p class="hero-copy">Find an available study room, reserve a time that works for you, and spend less time searching for a place to study.</p>
+          <a class="button button-light" href="#rooms">Explore study spaces <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card art-card-back"></div>
+          <div class="art-card art-card-front">
+            <div class="art-window"><span></span><span></span><span></span></div>
+            <div class="art-lines"><i></i><i></i><i></i></div>
+            <div class="art-chair"></div>
+            <div class="art-table"></div>
+          </div>
+          <div class="floating-note"><span class="note-dot"></span> Your next study session</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats container" aria-label="Application overview">
+      <div><strong id="room-count">0</strong><span>Study spaces</span></div>
+      <div><strong id="available-count">0</strong><span>Available today</span></div>
+      <div><strong id="reservation-count">0</strong><span>Active reservations</span></div>
+    </section>
+
+    <section class="section container" id="rooms">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHOOSE YOUR SPACE</p><h2>Browse study rooms</h2><p class="muted">Explore the spaces available on campus.</p></div>
+      </div>
+      <div class="filters">
+        <label>Minimum capacity
+          <select id="capacity-filter">
+            <option value="1">Any capacity</option>
+            <option value="2">2+ people</option>
+            <option value="4">4+ people</option>
+            <option value="6">6+ people</option>
+          </select>
+        </label>
+        <label>Room type
+          <select id="type-filter">
+            <option value="all">All types</option>
+            <option value="Individual">Individual</option>
+            <option value="Group">Group</option>
+            <option value="Quiet">Quiet</option>
+          </select>
+        </label>
+        <label class="search-label">Search
+          <input id="room-search" type="search" placeholder="Search by room name">
+        </label>
+      </div>
+      <div class="room-grid" id="room-list" aria-live="polite"></div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container booking-layout">
+        <div class="booking-intro">
+          <p class="eyebrow">RESERVE YOUR SPOT</p>
+          <h2>Make a booking</h2>
+          <p>Choose a room and time. We'll check the room rules and make sure your reservation does not overlap with another booking.</p>
+          <div class="tip"><span aria-hidden="true">✦</span><p><strong>Quick tip</strong><br>Bookings must fit within the room's opening hours and maximum session length.</p></div>
+        </div>
+        <form id="booking-form" class="booking-form">
+          <div class="form-heading"><h3>Reservation details</h3><span class="required-note">* Required fields</span></div>
+          <div class="form-grid">
+            <label class="full">Your name *
+              <input id="student-name" name="studentName" type="text" autocomplete="name" maxlength="60" placeholder="Enter your name" required>
+            </label>
+            <label class="full">Study space *
+              <select id="room-select" name="roomId" required>
+                <option value="">Select a room</option>
+              </select>
+            </label>
+            <label>Date *
+              <input id="booking-date" name="date" type="date" required>
+            </label>
+            <label>Number of people *
+              <input id="attendees" name="attendees" type="number" min="1" value="1" required>
+            </label>
+            <label>Start time *
+              <input id="start-time" name="startTime" type="time" required>
+            </label>
+            <label>End time *
+              <input id="end-time" name="endTime" type="time" required>
+            </label>
+            <div class="full form-actions">
+              <button class="button button-primary" type="submit">Confirm reservation <span aria-hidden="true">→</span></button>
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section container" id="reservations">
+      <div class="section-heading reservations-heading">
+        <div><p class="eyebrow">KEEP TRACK</p><h2>My reservations</h2><p class="muted">Check in when you arrive or cancel a booking you no longer need.</p></div>
+        <span class="reservation-pill" id="my-reservation-count">0 reservations</span>
+      </div>
+      <div id="reservation-list" class="reservation-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">S</span> StudySpace</a><p>Find a space. Make time to focus.</p><span>SE-315 · Assignment 1 · Idea #09</span></div>
+  </footer>
+</body>
+</html>
