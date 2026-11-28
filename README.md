@@ -1,6 +1,6 @@
 # StudySpace — Study Space Reservation
 
-**Course:** SE-315 Cloud Computing  
+**Course:** CS-344 Web Engineering
 **Assignment:** 1 — Client-side web application  
 **Project idea:** #09 — Study Space Reservation
 
